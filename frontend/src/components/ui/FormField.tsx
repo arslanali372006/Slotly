@@ -4,8 +4,8 @@ import { Label } from './Label'
 interface FormFieldProps {
   id: string
   label: string
-  hint?: string
-  error?: string
+  hint?: string | undefined
+  error?: string | undefined
   children: ReactNode
 }
 

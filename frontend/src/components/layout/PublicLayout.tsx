@@ -1,28 +1,59 @@
-import { Link, Outlet, useParams } from 'react-router-dom'
+import { Link, Outlet, useNavigate, useParams } from 'react-router-dom'
 import { APP_NAME } from '../../config/brand'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { usePublicSalon } from '../../features/customer/api'
+import { useSessionStore } from '../../features/auth/session'
 
 export function PublicLayout() {
   const { t } = useTranslation()
   const { slug } = useParams()
+  const navigate = useNavigate()
+  const salonQuery = usePublicSalon(slug)
+  const user = useSessionStore((state) => state.user)
+  const tenant = useSessionStore((state) => state.tenant)
+  const logout = useSessionStore((state) => state.logout)
   const loginPath = slug ? `/s/${slug}/login` : '/login'
+  const salonPath = slug ? `/s/${slug}` : '/'
+  const canViewBookings = user?.role === 'customer' && tenant?.slug === slug
+  const heading = slug ? salonQuery.data?.name ?? APP_NAME : APP_NAME
 
   return (
     <div className="min-h-screen bg-bg">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link className="font-heading text-xl font-semibold text-ink" to="/">
-            {APP_NAME}
+          <Link className="min-w-0 truncate font-heading text-xl font-semibold text-ink" to={salonPath}>
+            {heading}
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <LanguageSwitcher />
-            <Link
-              className="inline-flex min-h-11 items-center rounded-card px-3 text-sm font-semibold text-accent hover:bg-blush"
-              to={loginPath}
-            >
-              {t('app.signIn')}
-            </Link>
+            {canViewBookings ? (
+              <Link
+                className="inline-flex min-h-11 items-center rounded-card px-2 text-sm font-semibold text-accent hover:bg-blush sm:px-3"
+                to={`/s/${slug}/bookings`}
+              >
+                {t('app.myBookings')}
+              </Link>
+            ) : null}
+            {user ? (
+              <button
+                type="button"
+                className="inline-flex min-h-11 items-center rounded-card px-2 text-sm font-semibold text-accent hover:bg-blush sm:px-3"
+                onClick={() => {
+                  logout()
+                  void navigate(salonPath, { replace: true })
+                }}
+              >
+                {t('app.signOut')}
+              </button>
+            ) : (
+              <Link
+                className="inline-flex min-h-11 items-center rounded-card px-2 text-sm font-semibold text-accent hover:bg-blush sm:px-3"
+                to={loginPath}
+              >
+                {t('app.signIn')}
+              </Link>
+            )}
           </div>
         </div>
       </header>

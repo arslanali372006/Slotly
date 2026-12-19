@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`slot grid > supports RTL arrow navigation and renders an accessible selected slot 1`] = `
+<div
+  class="grid gap-5"
+>
+  <section
+    aria-labelledby="slot-period-morning"
+    class="grid gap-2"
+  >
+    <h3
+      class="text-sm font-semibold text-ink"
+      id="slot-period-morning"
+    >
+      صبح
+    </h3>
+    <div
+      class="grid grid-cols-2 gap-2 sm:grid-cols-3"
+    >
+      <button
+        aria-label="9:00 AM پر تقرری"
+        aria-pressed="true"
+        class="min-h-11 rounded-card border px-3 py-2 text-sm font-semibold transition-colors border-accent bg-accent text-accent-ink"
+        data-slot-index="0"
+        tabindex="0"
+        type="button"
+      >
+        9:00 AM
+      </button>
+      <button
+        aria-label="10:00 AM پر تقرری"
+        aria-pressed="false"
+        class="min-h-11 rounded-card border px-3 py-2 text-sm font-semibold transition-colors border-line bg-surface text-ink hover:border-accent hover:bg-blush"
+        data-slot-index="1"
+        tabindex="-1"
+        type="button"
+      >
+        10:00 AM
+      </button>
+      <button
+        aria-label="11:00 AM پر تقرری"
+        aria-pressed="false"
+        class="min-h-11 rounded-card border px-3 py-2 text-sm font-semibold transition-colors border-line bg-surface text-ink hover:border-accent hover:bg-blush"
+        data-slot-index="2"
+        tabindex="-1"
+        type="button"
+      >
+        11:00 AM
+      </button>
+    </div>
+  </section>
+</div>
+`;

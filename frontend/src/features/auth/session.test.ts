@@ -45,6 +45,14 @@ describe('session store', () => {
     expect(getLoginDestination('/s/example/book', '?step=time')).toBe(
       '/s/example/login?next=%2Fs%2Fexample%2Fbook%3Fstep%3Dtime',
     )
+    expect(
+      getLoginDestination(
+        '/s/example/book',
+        '?service=service-id&stylist=any&date=2030-03-10&slot=2030-03-10T11%3A00%3A00%2B05%3A00&step=4',
+      ),
+    ).toBe(
+      '/s/example/login?next=%2Fs%2Fexample%2Fbook%3Fservice%3Dservice-id%26stylist%3Dany%26date%3D2030-03-10%26slot%3D2030-03-10T11%253A00%253A00%252B05%253A00%26step%3D4',
+    )
     expect(getLoginDestination('/admin/reports')).toBe('/admin/login?next=%2Fadmin%2Freports')
   })
 })

@@ -1,5 +1,5 @@
-import { PagePlaceholder } from './PagePlaceholder'
+import { CustomerAuthForm } from '../customer/CustomerAuthForm'
 
 export default function SalonLoginPage() {
-  return <PagePlaceholder titleKey="auth.login" />
+  return <CustomerAuthForm mode="login" />
 }

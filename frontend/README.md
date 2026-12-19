@@ -38,7 +38,7 @@ before the salon's final 30-minute slot.
 
 - `src/api/`: shared bearer-token fetch clients, query keys, and generated OpenAPI types.
 - `src/config/`: product brand, currency, timezone, and slot interval.
-- `src/features/`: authentication session and route placeholder pages.
+- `src/features/`: authentication session, public salon pages, customer auth, booking, and route placeholder pages.
 - `src/components/`: accessible UI kit, layouts, and feedback states.
 - `src/i18n/`: English and Urdu translations, language persistence, and document direction.
 - `src/lib/`: formatting and shared utilities.
@@ -50,10 +50,18 @@ before the salon's final 30-minute slot.
 
 - API calls use a small typed fetch wrapper so the application can centrally normalize backend errors, attach only a
   bearer token, omit credentials, and handle unauthorized responses.
-- Routes are lazy-loaded and currently show localized placeholders; feature screens are implemented in later phases.
+- Routes are lazy-loaded. Phase 1 implements the public salon, customer login/register, URL-backed booking wizard, and customer booking management.
 - API types are regenerated with `npm run gen:api` from the checked-in OpenAPI files.
 - The PWA manifest's theme color is read from the CSS accent token to avoid defining the brand color twice.
 - Demo seeding uses only documented API endpoints, the salon timezone from `src/config/app.ts`, and availability
   timestamps returned by the backend.
 - React Router 6 is retained as specified. `npm audit --omit=dev` reports an upstream high-severity advisory affecting
   React Router 6; the available fix requires React Router 7, so revisit the stack version before production release.
+
+## Phase 1 decisions
+
+- Availability requires a customer session, so guests may select a service and stylist before signing in, but must authenticate before viewing times.
+- The booking wizard stores service, stylist, date, exact availability timestamp, and step in the URL so login, refresh, and session expiry can resume the selection.
+- "Any available stylist" merges matching timestamps while preserving each eligible staff ID; one eligible staff member is selected only when the booking is submitted.
+- Customer booking details join service and staff IDs against the salon's public lists, with neutral labels when an item is no longer available.
+- Phase 1 tests cover public API-backed flows, auth resume, booking success and 409 recovery, cancellation/reschedule, merged availability, and RTL keyboard navigation.
