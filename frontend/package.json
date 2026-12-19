@@ -9,10 +9,10 @@
     "preview": "vite preview --host localhost --port 3000 --strictPort",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run && node --test scripts/seed.test.mjs",
     "gen:api": "openapi-typescript ../docs/openapi/auth.json -o src/api/schema/auth.ts && openapi-typescript ../docs/openapi/booking.json -o src/api/schema/booking.ts && openapi-typescript ../docs/openapi/billing.json -o src/api/schema/billing.ts",
     "e2e": "playwright test",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node --experimental-strip-types scripts/seed.mjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",

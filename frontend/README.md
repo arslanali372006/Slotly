@@ -20,12 +20,17 @@ npm run test
 npm run build
 npm run gen:api
 npm run e2e
+npm run seed
 ```
 
 The Playwright smoke test checks the booking service health endpoint and the application entry route. Install its
 browser once with `npx playwright install chromium`; it needs the backend running and `VITE_BOOKING_URL` configured.
-`npm run seed` is reserved for Phase 8 and intentionally exits
-without making requests until that phase implements real-API demo data creation.
+`npm run seed` creates a salon, five services, three stylists with weekly hours, a customer account, and sample
+bookings through the configured auth and booking APIs. Copy `.env.example` to `.env` first, or export
+`VITE_AUTH_URL` and `VITE_BOOKING_URL`. The command prints generated owner/customer credentials and the customer
+booking link; keep the output private. It must be run manually, and it requires at least one available same-day slot
+for each status example (completed, no-show, and cancelled). The backend excludes past slots, so the command must run
+before the salon's final 30-minute slot.
 
 `npm run preview` serves the production build on port `3000`.
 
@@ -48,6 +53,7 @@ without making requests until that phase implements real-API demo data creation.
 - Routes are lazy-loaded and currently show localized placeholders; feature screens are implemented in later phases.
 - API types are regenerated with `npm run gen:api` from the checked-in OpenAPI files.
 - The PWA manifest's theme color is read from the CSS accent token to avoid defining the brand color twice.
-- Demo seeding is deliberately deferred to Phase 8; the placeholder command reports that it has not run.
+- Demo seeding uses only documented API endpoints, the salon timezone from `src/config/app.ts`, and availability
+  timestamps returned by the backend.
 - React Router 6 is retained as specified. `npm audit --omit=dev` reports an upstream high-severity advisory affecting
   React Router 6; the available fix requires React Router 7, so revisit the stack version before production release.
