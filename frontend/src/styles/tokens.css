@@ -1,0 +1,20 @@
+:root {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --ink: #2b2330;
+  --ink-muted: #6e6475;
+  --accent: #5b2a52;
+  --accent-ink: #ffffff;
+  --blush: #f3e4e4;
+  --line: #e7ddd9;
+  --ok: #5e8c6a;
+  --warn: #b7791f;
+  --bad: #b4443c;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[dir='rtl'] {
+  font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
+}

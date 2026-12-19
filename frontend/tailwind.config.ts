@@ -1,0 +1,39 @@
+import type { Config } from 'tailwindcss'
+
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        ink: 'var(--ink)',
+        muted: 'var(--ink-muted)',
+        accent: 'var(--accent)',
+        'accent-ink': 'var(--accent-ink)',
+        blush: 'var(--blush)',
+        line: 'var(--line)',
+        ok: 'var(--ok)',
+        warn: 'var(--warn)',
+        bad: 'var(--bad)',
+      },
+      fontFamily: {
+        sans: ['Inter', 'Noto Naskh Arabic', 'sans-serif'],
+        heading: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
+        urdu: ['Noto Naskh Arabic', 'Noto Nastaliq Urdu', 'serif'],
+      },
+      borderRadius: {
+        card: '12px',
+        sheet: '16px',
+        chip: '999px',
+      },
+      boxShadow: {
+        soft: '0 8px 24px rgb(43 35 48 / 8%)',
+      },
+      transitionDuration: {
+        quick: '180ms',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config

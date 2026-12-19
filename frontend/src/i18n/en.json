@@ -1,0 +1,72 @@
+{
+  "app": {
+    "tagline": "Thoughtful salon bookings, made simple.",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "calendar": "Calendar",
+    "services": "Services",
+    "team": "Team",
+    "billing": "Billing",
+    "settings": "Settings",
+    "admin": "Operator",
+    "navigation": "Main navigation",
+    "salonPage": "Salon booking",
+    "bookAppointment": "Book an appointment",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "myBookings": "My bookings",
+    "welcome": "A calmer way to book and manage appointments.",
+    "pageStub": "This space is ready for the next product phase.",
+    "notFoundTitle": "We couldn't find that page",
+    "notFoundDescription": "The page may have moved or the address may be incorrect.",
+    "forbiddenTitle": "You don't have access to this page",
+    "forbiddenDescription": "Sign in with an account that has permission to continue."
+  },
+  "language": {
+    "label": "Language",
+    "english": "English",
+    "urdu": "Urdu"
+  },
+  "common": {
+    "retry": "Try again",
+    "loading": "Loading",
+    "empty": "Nothing to show yet",
+    "errorTitle": "Something went wrong",
+    "dismiss": "Dismiss",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "minutes": "min",
+    "hours": "hr"
+  },
+  "auth": {
+    "sessionExpired": "Your session expired, please sign in again",
+    "restoreError": "Your session could not be restored.",
+    "unsupportedRole": "The account has an unsupported role.",
+    "loadAccountError": "Unable to load the account.",
+    "restoreAccountError": "Unable to restore the account.",
+    "login": "Sign in",
+    "register": "Create an account"
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "checked_in": "Checked in",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "no_show": "No-show",
+    "open": "Open",
+    "paid": "Paid",
+    "pending": "Pending"
+  },
+  "format": {
+    "minutes": "{{count}} min",
+    "hours": "{{count}} hr",
+    "hoursMinutes": "{{hours}} hr {{minutes}} min"
+  },
+  "errors": {
+    "unexpected": "An unexpected error occurred.",
+    "page": "The page could not be displayed.",
+    "network": "Network request failed.",
+    "request": "Request failed with status {{status}}."
+  }
+}

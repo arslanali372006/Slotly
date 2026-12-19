@@ -1,0 +1,72 @@
+{
+  "app": {
+    "tagline": "سیلون کی تقرری بک کرنے اور سنبھالنے کا آسان طریقہ۔",
+    "home": "ہوم",
+    "dashboard": "ڈیش بورڈ",
+    "calendar": "کیلنڈر",
+    "services": "خدمات",
+    "team": "ٹیم",
+    "billing": "بلنگ",
+    "settings": "ترتیبات",
+    "admin": "آپریٹر",
+    "navigation": "مرکزی نیویگیشن",
+    "salonPage": "سیلون کی بکنگ",
+    "bookAppointment": "تقرری بک کریں",
+    "signIn": "سائن اِن",
+    "signOut": "سائن آؤٹ",
+    "myBookings": "میری بکنگز",
+    "welcome": "تقرریوں کی بکنگ اور انتظام کا ایک آسان طریقہ۔",
+    "pageStub": "یہ جگہ اگلے پروڈکٹ مرحلے کے لیے تیار ہے۔",
+    "notFoundTitle": "یہ صفحہ نہیں ملا",
+    "notFoundDescription": "ممکن ہے صفحہ منتقل ہو گیا ہو یا پتہ درست نہ ہو۔",
+    "forbiddenTitle": "آپ کو اس صفحے تک رسائی حاصل نہیں",
+    "forbiddenDescription": "جاری رکھنے کے لیے اجازت والے اکاؤنٹ سے سائن اِن کریں۔"
+  },
+  "language": {
+    "label": "زبان",
+    "english": "انگریزی",
+    "urdu": "اردو"
+  },
+  "common": {
+    "retry": "دوبارہ کوشش کریں",
+    "loading": "لوڈ ہو رہا ہے",
+    "empty": "ابھی دکھانے کے لیے کچھ نہیں",
+    "errorTitle": "کچھ غلط ہو گیا",
+    "dismiss": "بند کریں",
+    "cancel": "منسوخ",
+    "confirm": "تصدیق کریں",
+    "close": "بند کریں",
+    "minutes": "منٹ",
+    "hours": "گھنٹے"
+  },
+  "auth": {
+    "sessionExpired": "آپ کا سیشن ختم ہو گیا ہے، براہ کرم دوبارہ سائن اِن کریں",
+    "restoreError": "آپ کا سیشن بحال نہیں ہو سکا۔",
+    "unsupportedRole": "اس اکاؤنٹ کا کردار معاونت یافتہ نہیں ہے۔",
+    "loadAccountError": "اکاؤنٹ لوڈ نہیں ہو سکا۔",
+    "restoreAccountError": "اکاؤنٹ بحال نہیں ہو سکا۔",
+    "login": "سائن اِن",
+    "register": "اکاؤنٹ بنائیں"
+  },
+  "status": {
+    "confirmed": "تصدیق شدہ",
+    "checked_in": "آمد درج",
+    "completed": "مکمل",
+    "cancelled": "منسوخ",
+    "no_show": "غیر حاضر",
+    "open": "کھلا",
+    "paid": "ادا شدہ",
+    "pending": "زیرِ التوا"
+  },
+  "format": {
+    "minutes": "{{count}} منٹ",
+    "hours": "{{count}} گھنٹے",
+    "hoursMinutes": "{{hours}} گھنٹے {{minutes}} منٹ"
+  },
+  "errors": {
+    "unexpected": "ایک غیر متوقع خرابی پیش آئی۔",
+    "page": "صفحہ دکھایا نہیں جا سکا۔",
+    "network": "نیٹ ورک درخواست ناکام ہو گئی۔",
+    "request": "درخواست اسٹیٹس {{status}} کے ساتھ ناکام ہوئی۔"
+  }
+}
