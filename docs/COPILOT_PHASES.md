@@ -15,44 +15,44 @@ Every phase prompt below starts with the same preamble, so each can be pasted on
 
 ---
 
-## Phase 0: Foundations
+  ## Phase 0: Foundations
 
-```
-Read .github/copilot-instructions.md, docs/FRONTEND_API.md and docs/openapi/*.json completely before doing anything.
-Run the backend gate (instructions section 1.3) and tell me the result.
+  ```
+  Read .github/copilot-instructions.md, docs/FRONTEND_API.md and docs/openapi/*.json completely before doing anything.
+  Run the backend gate (instructions section 1.3) and tell me the result.
 
-Phase 0: scaffold and foundations in frontend/. Do not touch the backend.
+  Phase 0: scaffold and foundations in frontend/. Do not touch the backend.
 
-1. Scaffold Vite + React 18 + TypeScript (strict) in frontend/. Add Tailwind, shadcn/ui (Radix), React Router 6,
-   TanStack Query v5, react-hook-form + zod, i18next, date-fns + date-fns-tz, lucide-react, recharts, qrcode.react,
-   vite-plugin-pwa, Zustand, Vitest + React Testing Library + MSW, Playwright, ESLint (typescript-eslint, react-hooks,
-   jsx-a11y) and Prettier. Scripts: dev, build, preview, typecheck, lint, test, gen:api, e2e, seed.
-2. frontend/.env.example with the three VITE_* URLs. Dev server on port 5173.
-3. Design tokens from the instructions (section 7) in styles/tokens.css, mapped into Tailwind. Load Fraunces, Inter,
-   and Noto Naskh Arabic / Noto Nastaliq Urdu. Build the base UI kit in components/ui: Button (primary, secondary,
-   ghost, destructive, loading state), Input, Textarea, Select, Checkbox, Label, FormField (label + hint + error),
-   Card, Badge (status variants with icon), Dialog, Sheet (mobile bottom sheet), Tabs, Tooltip, Toast, Skeleton,
-   EmptyState, ErrorState, Spinner, Table. All keyboard accessible with visible focus.
-4. config/brand.ts (APP_NAME = "Salon Platform" placeholder, TAGLINE) and config/app.ts (CURRENCY "PKR",
-   SALON_TZ "Asia/Karachi", SLOT_STEP 15).
-5. Generate types from docs/openapi/*.json into src/api/schema (npm run gen:api). Write api/client.ts exactly as
-   described in instructions section 6 (bearer token, ApiError with status/message/fieldErrors, 401 handling hook,
-   Retry-After on 429, network error normalisation). One client per base URL, typed.
-6. Auth session store (Zustand): token in memory + sessionStorage, role, tenant, user; login/logout; restore on load
-   by calling /v1/auth/me (and /v1/tenant). 401 handling per instructions section 5 including ?next= return.
-7. i18n with en and ur, language switcher component, <html lang/dir> sync, persisted choice. lib/format.ts: money,
-   dates/times in SALON_TZ, durations, relative day labels; all via Intl and the active locale. Unit-test them.
-8. Routing skeleton with role guards: public /, /s/:slug/*, /signup, /login (salon), /app/* (owner, staff),
-   /admin/* (admin); NotFound and Forbidden pages; app-level ErrorBoundary; layouts: PublicLayout (customer),
-   AppLayout (sidebar from 1024px, bottom nav on mobile), AdminLayout. Pages can be stubs at this stage.
-9. MSW handlers mirroring the contract (src/test/handlers.ts) and test setup. Tests: API client, session store, guards,
-   format helpers, language switch sets dir=rtl.
-10. docs/FRONTEND_GAPS.md (empty template) and frontend/README.md (how to run, test, build, structure).
-11. .github/workflows/frontend.yml running install, typecheck, lint, test, build on pull requests touching frontend/.
+  1. Scaffold Vite + React 18 + TypeScript (strict) in frontend/. Add Tailwind, shadcn/ui (Radix), React Router 6,
+    TanStack Query v5, react-hook-form + zod, i18next, date-fns + date-fns-tz, lucide-react, recharts, qrcode.react,
+    vite-plugin-pwa, Zustand, Vitest + React Testing Library + MSW, Playwright, ESLint (typescript-eslint, react-hooks,
+    jsx-a11y) and Prettier. Scripts: dev, build, preview, typecheck, lint, test, gen:api, e2e, seed.
+  2. frontend/.env.example with the three VITE_* URLs. Dev server on port 5173.
+  3. Design tokens from the instructions (section 7) in styles/tokens.css, mapped into Tailwind. Load Fraunces, Inter,
+    and Noto Naskh Arabic / Noto Nastaliq Urdu. Build the base UI kit in components/ui: Button (primary, secondary,
+    ghost, destructive, loading state), Input, Textarea, Select, Checkbox, Label, FormField (label + hint + error),
+    Card, Badge (status variants with icon), Dialog, Sheet (mobile bottom sheet), Tabs, Tooltip, Toast, Skeleton,
+    EmptyState, ErrorState, Spinner, Table. All keyboard accessible with visible focus.
+  4. config/brand.ts (APP_NAME = "Slotly" placeholder, TAGLINE) and config/app.ts (CURRENCY "PKR",
+    SALON_TZ "Asia/Karachi", SLOT_STEP 15).
+  5. Generate types from docs/openapi/*.json into src/api/schema (npm run gen:api). Write api/client.ts exactly as
+    described in instructions section 6 (bearer token, ApiError with status/message/fieldErrors, 401 handling hook,
+    Retry-After on 429, network error normalisation). One client per base URL, typed.
+  6. Auth session store (Zustand): token in memory + sessionStorage, role, tenant, user; login/logout; restore on load
+    by calling /v1/auth/me (and /v1/tenant). 401 handling per instructions section 5 including ?next= return.
+  7. i18n with en and ur, language switcher component, <html lang/dir> sync, persisted choice. lib/format.ts: money,
+    dates/times in SALON_TZ, durations, relative day labels; all via Intl and the active locale. Unit-test them.
+  8. Routing skeleton with role guards: public /, /s/:slug/*, /signup, /login (salon), /app/* (owner, staff),
+    /admin/* (admin); NotFound and Forbidden pages; app-level ErrorBoundary; layouts: PublicLayout (customer),
+    AppLayout (sidebar from 1024px, bottom nav on mobile), AdminLayout. Pages can be stubs at this stage.
+  9. MSW handlers mirroring the contract (src/test/handlers.ts) and test setup. Tests: API client, session store, guards,
+    format helpers, language switch sets dir=rtl.
+  10. docs/FRONTEND_GAPS.md (empty template) and frontend/README.md (how to run, test, build, structure).
+  11. .github/workflows/frontend.yml running install, typecheck, lint, test, build on pull requests touching frontend/.
 
-Finish by running both gates and report: what exists, what I should look at in the browser (npm run dev on :5173), and
-any gap you recorded.
-```
+  Finish by running both gates and report: what exists, what I should look at in the browser (npm run dev on :5173), and
+  any gap you recorded.
+  ```
 
 ## Phase 1: Customer experience (the demo centrepiece)
 
