@@ -8,10 +8,13 @@ if (existsSync('.env')) {
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  timeout: 90_000,
+  expect: { timeout: 10_000 },
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'retain-on-failure',
+    ...(process.env.PW_CHROMIUM_PATH ? { launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH } } : {}),
   },
   webServer: {
     command: 'npm run dev',

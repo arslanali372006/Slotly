@@ -10,5 +10,5 @@ test('the booking app loads while the booking API is healthy', async ({ page, re
   expect(healthResponse.ok()).toBe(true)
 
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'A calmer way to book and manage appointments.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Your salon's calendar, always full and never double-booked." })).toBeVisible()
 })
