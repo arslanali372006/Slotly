@@ -23,10 +23,24 @@ jobs:
         env:
           TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
 
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
   image:
     needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t salon-platform:${{ github.sha }} .
+      - run: docker build -t slotly-web:${{ github.sha }} frontend
       # next step once AWS is set up: scan the image, push to ECR, roll the ECS services

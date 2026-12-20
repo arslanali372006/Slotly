@@ -1,6 +1,6 @@
-# Multi-tenant salon booking platform (SE-315, Track B)
+# Slotly: multi-tenant salon booking platform (SE-315, Track B)
 
-Backend for the design in *Assignment 2: Detailed Cloud Solution Design Report*.
+Backend and web front-end for the design in *Assignment 2: Detailed Cloud Solution Design Report*.
 Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16 (row-level security), Redis, JWT.
 
 ## What is here
@@ -22,7 +22,25 @@ Python, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16 (row-level security), Redi
 - **Failure handling.** Failed sends retry with exponential back-off and then park as `dead` (the dead-letter queue, visible to the operator). If Redis is down, availability reads PostgreSQL and rate limiting steps aside. A messaging outage never blocks a booking.
 - **Money.** Plans PKR 3,000 / 6,000 / 12,000, free first month, one invoice per salon per month (re-running is harmless), payment callbacks verified by HMAC signature and amount, and safe to receive twice.
 
-## Run it
+## Front-end
+
+`frontend/` is a React + TypeScript PWA in English and Urdu (right-to-left): a public landing page, salon sign-up and
+sign-in, the owner/front-desk workspace (dashboard, calendar with walk-ins, services, team and hours, billing,
+settings with data export and deletion), the customer booking pages at `/s/<salon>`, and the operator console at `/admin`.
+See `frontend/README.md`.
+
+## Run it everything locally (backend + production front-end)
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.frontend.yml up --build
+# app: http://localhost:3000   (the same-origin /api proxy, exactly as in production)
+```
+
+## Deploy it
+
+`docs/DEPLOY.md`: one server, one domain, automatic HTTPS (`docker-compose.prod.yml`).
+
+## Run the backend only
 
 ```bash
 docker compose up --build            # db, redis, migrations, 3 APIs, 2 workers
@@ -34,7 +52,7 @@ python -m scripts.create_admin ops@you.pk "Ops" "a-long-password"   # operator a
 
 ## For the front-end
 
-- CORS is on for `http://localhost:5173` and `:3000` (change with `CORS_ORIGINS`). Auth is a bearer token, no cookies.
+- The front-end dev server is on :5173. CORS is on for `http://localhost:5173` and `:3000` (change with `CORS_ORIGINS`). Auth is a bearer token, no cookies.
 - Local access tokens last 8 hours (`JWT_TTL_MINUTES=480` in `docker-compose.yml`); the default is 15 minutes and there is no refresh endpoint yet.
 - `GET /v1/public/salons/{slug}` (no login) returns a salon's name, active services and staff for its booking page.
 - `GET /v1/tenant` gives the signed-in user's salon; `GET /v1/staff/{id}/hours` reads working hours back.

@@ -1,4 +1,16 @@
-# Front-end
+# Slotly front-end
+
+React 18, TypeScript (strict), Vite, React Router, TanStack Query, Tailwind, react-hook-form, i18next (English and
+Urdu, right-to-left), recharts (loaded only on the dashboard), a service worker for installability and offline shell.
+
+## Production
+
+```bash
+docker build -t slotly-web .        # nginx serves the build and proxies /api/* to the three APIs
+```
+
+Addresses are set when the container starts (`AUTH_URL`, `BOOKING_URL`, `BILLING_URL`), not at build time.
+Full deployment: `../docs/DEPLOY.md`.
 
 ## Setup
 
@@ -23,8 +35,9 @@ npm run e2e
 npm run seed
 ```
 
-The Playwright smoke test checks the booking service health endpoint and the application entry route. Install its
-browser once with `npx playwright install chromium`; it needs the backend running and `VITE_BOOKING_URL` configured.
+`npm run e2e` runs the full journey (sign up, set up, customer books, owner completes, dashboard, accessibility scans)
+against a running backend. Install the browser once with `npx playwright install chromium`; set `E2E_ADMIN_EMAIL` and
+`E2E_ADMIN_PASSWORD` to include the operator-console test. `PW_CHROMIUM_PATH` points at an existing Chromium.
 `npm run seed` creates a salon, five services, three stylists with weekly hours, a customer account, and sample
 bookings through the configured auth and booking APIs. Copy `.env.example` to `.env` first, or export
 `VITE_AUTH_URL` and `VITE_BOOKING_URL`. The command prints generated owner/customer credentials and the customer
