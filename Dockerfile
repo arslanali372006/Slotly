@@ -9,6 +9,7 @@ RUN pip install -r requirements.txt
 COPY common ./common
 COPY services ./services
 COPY migrations ./migrations
+COPY scripts ./scripts
 COPY alembic.ini .
 RUN useradd --system --uid 10001 app
 USER app

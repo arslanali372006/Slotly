@@ -1,0 +1,86 @@
+# Production stack on one server:  docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+# Public entry point is Caddy (automatic HTTPS) -> web (nginx: the app + /api proxy) -> the three API services.
+# Nothing else is published: the database, Redis and the API ports stay inside the Docker network.
+x-app: &app
+  build: .
+  restart: unless-stopped
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_started }
+  environment: &env
+    APP_ENV: production
+    DATABASE_URL: postgresql+psycopg://salon_app:salon_app@db:5432/salon
+    SYSTEM_DATABASE_URL: postgresql+psycopg://salon_system:salon_system@db:5432/salon
+    REDIS_URL: redis://redis:6379/0
+    JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (32+ random characters) in .env.production}
+    PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set PAYMENT_WEBHOOK_SECRET in .env.production}
+    JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-480}
+    CORS_ORIGINS: https://${DOMAIN:?set DOMAIN in .env.production}
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: salon
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d salon"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+
+  migrate:
+    build: .
+    command: alembic upgrade head
+    environment:
+      ADMIN_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db:5432/salon
+    depends_on:
+      db: { condition: service_healthy }
+
+  # --proxy-headers makes the rate limiter see the real customer address instead of the proxy's.
+  # That is safe only because these ports are not published: only the web container can reach them.
+  auth:
+    <<: *app
+    command: uvicorn services.auth.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*
+  booking:
+    <<: *app
+    command: uvicorn services.booking.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*
+    environment:
+      <<: *env
+      SYSTEM_DATABASE_URL: ""   # the booking service never gets the cross-tenant role
+  billing:
+    <<: *app
+    command: uvicorn services.billing.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*
+  notification-worker:
+    <<: *app
+    command: python -m services.notification.worker
+  billing-worker:
+    <<: *app
+    command: python -m services.billing.worker
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [auth, booking, billing]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
+
+volumes:
+  pgdata:
+  caddy_data:

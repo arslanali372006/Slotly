@@ -1,0 +1,8 @@
+# Adds the production front-end to the local backend stack:
+#   docker compose -f docker-compose.yml -f docker-compose.frontend.yml up --build
+# Then open http://localhost:3000  (the app and a same-origin /api proxy, exactly as in production).
+services:
+  web:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [auth, booking, billing]

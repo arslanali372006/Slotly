@@ -1,0 +1,76 @@
+# Production web server for the Slotly front-end.
+#  - serves the built single-page app (any unknown path falls back to index.html)
+#  - proxies /api/auth, /api/booking and /api/billing to the three API services, so the browser only ever
+#    talks to one origin: no CORS and one domain to certify.
+# ${AUTH_UPSTREAM}, ${BOOKING_UPSTREAM}, ${BILLING_UPSTREAM} are host:port values filled in at container start.
+
+# Trust the client address forwarded by an outer proxy (Caddy / a load balancer) on private networks only.
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 192.168.0.0/16;
+set_real_ip_from 127.0.0.1;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Docker's embedded DNS. Names are resolved at request time, so the web container starts even if an API is down.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json;
+    gzip_min_length 512;
+
+    # nginx drops server-level add_header lines in any location that sets its own, so the security
+    # headers live in one snippet that every location includes.
+    include /etc/nginx/slotly-headers.conf;
+
+    location = /health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /api/auth/ {
+        set $upstream http://${AUTH_UPSTREAM};
+        rewrite ^/api/auth/(.*)$ /$1 break;
+        proxy_pass $upstream;
+        include /etc/nginx/slotly-proxy.conf;
+    }
+    location /api/booking/ {
+        set $upstream http://${BOOKING_UPSTREAM};
+        rewrite ^/api/booking/(.*)$ /$1 break;
+        proxy_pass $upstream;
+        include /etc/nginx/slotly-proxy.conf;
+    }
+    location /api/billing/ {
+        set $upstream http://${BILLING_UPSTREAM};
+        rewrite ^/api/billing/(.*)$ /$1 break;
+        proxy_pass $upstream;
+        include /etc/nginx/slotly-proxy.conf;
+    }
+
+    # Files that must never be stale: the app shell, service worker, manifest and runtime config.
+    location ~ ^/(index\.html|sw\.js|registerSW\.js|manifest\.webmanifest|config\.js)$ {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/slotly-headers.conf;
+        try_files $uri =404;
+    }
+
+    # Hashed build output can be cached for a year.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        include /etc/nginx/slotly-headers.conf;
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache" always;
+        include /etc/nginx/slotly-headers.conf;
+        try_files $uri /index.html;
+    }
+}
