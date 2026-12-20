@@ -18,8 +18,8 @@ export default {
         bad: 'var(--bad)',
       },
       fontFamily: {
-        sans: ['Inter', 'Noto Naskh Arabic', 'sans-serif'],
-        heading: ['Fraunces', 'Playfair Display', 'Georgia', 'serif'],
+        sans: ['Inter Variable', 'Inter', 'Noto Naskh Arabic', 'system-ui', 'sans-serif'],
+        heading: ['Fraunces Variable', 'Fraunces', 'Georgia', 'serif'],
         urdu: ['Noto Naskh Arabic', 'Noto Nastaliq Urdu', 'serif'],
       },
       borderRadius: {
