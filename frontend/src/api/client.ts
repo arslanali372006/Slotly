@@ -47,12 +47,22 @@ export function configureApiClient(options: {
   unauthorizedHandler = options.onUnauthorized
 }
 
+declare global {
+  interface Window {
+    /** Written by /config.js at container start, so one build works on any server. */
+    __SLOTLY_CONFIG__?: Partial<Record<ApiService, string>>
+  }
+}
+
 function getServiceUrl(service: ApiService): string {
-  const configuredUrl = {
-    auth: import.meta.env.VITE_AUTH_URL,
-    booking: import.meta.env.VITE_BOOKING_URL,
-    billing: import.meta.env.VITE_BILLING_URL,
-  }[service]
+  const runtimeUrl = typeof window === 'undefined' ? undefined : window.__SLOTLY_CONFIG__?.[service]
+  const configuredUrl =
+    runtimeUrl ||
+    {
+      auth: import.meta.env.VITE_AUTH_URL,
+      booking: import.meta.env.VITE_BOOKING_URL,
+      billing: import.meta.env.VITE_BILLING_URL,
+    }[service]
 
   if (!configuredUrl) {
     throw new Error(`Missing VITE_${service.toUpperCase()}_URL configuration.`)
@@ -149,7 +159,7 @@ export function createApiClient<TPaths extends object = Record<string, unknown>>
   return {
     async request<TResponse>(path: ApiPath<TPaths>, options: ApiRequestOptions = {}): Promise<TResponse> {
       const { auth = true, body, headers, query, ...requestOptions } = options
-      const url = new URL(`${getServiceUrl(service)}${path}`)
+      const url = new URL(`${getServiceUrl(service)}${path}`, window.location.origin)
       for (const [key, value] of Object.entries(query ?? {})) {
         if (value !== undefined) {
           url.searchParams.set(key, String(value))
@@ -204,3 +214,43 @@ export function createApiClient<TPaths extends object = Record<string, unknown>>
 export const authClient = createApiClient<AuthPaths>('auth')
 export const bookingClient = createApiClient<BookingPaths>('booking')
 export const billingClient = createApiClient<BillingPaths>('billing')
+
+export interface DownloadedFile {
+  blob: Blob
+  filename: string
+}
+
+function filenameFromDisposition(header: string | null, fallback: string): string {
+  const match = header?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i)
+  return match?.[1] ? decodeURIComponent(match[1]) : fallback
+}
+
+/** Authenticated file download (JSON/CSV exports). Throws ApiError like request(). */
+export async function downloadFile(
+  service: ApiService,
+  path: string,
+  fallbackName: string,
+): Promise<DownloadedFile> {
+  const headers = new Headers()
+  const token = tokenProvider()
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
+  let response: Response
+  try {
+    response = await fetch(`${getServiceUrl(service)}${path}`, { credentials: 'omit', headers })
+  } catch {
+    throw new ApiError(0, i18n.t('errors.network'))
+  }
+  if (!response.ok) {
+    const apiError = createApiError(response, await readResponseBody(response))
+    if (response.status === 401 && token) {
+      unauthorizedHandler()
+    }
+    throw apiError
+  }
+  return {
+    blob: await response.blob(),
+    filename: filenameFromDisposition(response.headers.get('Content-Disposition'), fallbackName),
+  }
+}

@@ -1,5 +1,5 @@
-import { PagePlaceholder } from './PagePlaceholder'
+import { StaffLoginForm } from '../auth/StaffLoginForm'
 
 export default function LoginPage() {
-  return <PagePlaceholder titleKey="auth.login" />
+  return <StaffLoginForm mode="salon" />
 }

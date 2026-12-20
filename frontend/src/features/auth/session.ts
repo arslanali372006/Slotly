@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { ApiError, authClient, configureApiClient } from '../../api/client'
 import type { components } from '../../api/schema/auth'
+import { queryClient } from '../../api/queryClient'
 import i18n from '../../i18n'
 
 export type UserRole = 'owner' | 'staff' | 'customer' | 'admin'
@@ -109,6 +110,7 @@ export const useSessionStore = create<SessionState>((set) => ({
     }
   },
   logout: () => {
+    queryClient.clear()
     window.sessionStorage.removeItem(SESSION_TOKEN_KEY)
     window.sessionStorage.removeItem('session_expired')
     set({ token: null, user: null, tenant: null, ready: true, error: null })

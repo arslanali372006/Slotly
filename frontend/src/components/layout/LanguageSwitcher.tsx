@@ -7,10 +7,10 @@ export function LanguageSwitcher() {
 
   return (
     <label className="inline-flex min-h-11 items-center gap-2 text-sm text-muted">
-      <span>{t('language.label')}</span>
+      <span className="sr-only sm:not-sr-only">{t('language.label')}</span>
       <select
         aria-label={t('language.label')}
-        className="min-h-11 rounded-card border border-line bg-surface px-2 text-ink"
+        className="min-h-11 max-w-[7.5rem] rounded-card border border-line bg-surface px-2 text-ink"
         value={language}
         onChange={(event) => {
           void i18n.changeLanguage(event.currentTarget.value as AppLanguage)

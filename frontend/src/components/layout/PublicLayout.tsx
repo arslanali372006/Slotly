@@ -22,10 +22,10 @@ export function PublicLayout() {
     <div className="min-h-screen bg-bg">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link className="min-w-0 truncate font-heading text-xl font-semibold text-ink" to={salonPath}>
+          <Link className="min-w-0 flex-1 truncate font-heading text-xl font-semibold text-ink" to={salonPath}>
             {heading}
           </Link>
-          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <div className="flex min-w-0 shrink-0 items-center gap-0 sm:gap-3">
             <LanguageSwitcher />
             {canViewBookings ? (
               <Link

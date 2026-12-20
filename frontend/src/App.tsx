@@ -1,7 +1,7 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { RouterProvider } from 'react-router-dom'
-import { ApiError } from './api/client'
+import { queryClient } from './api/queryClient'
 import { AppErrorBoundary } from './components/feedback/AppErrorBoundary'
 import { ErrorState } from './components/ui/ErrorState'
 import { Skeleton } from './components/ui/Skeleton'
@@ -10,18 +10,6 @@ import { TooltipProvider } from './components/ui/Tooltip'
 import { router } from './routes'
 import { useSessionStore } from './features/auth/session'
 import { useTranslation } from 'react-i18next'
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 30_000,
-      retry: (failureCount, error) =>
-        error instanceof ApiError
-          ? (error.status === 0 || error.status >= 500) && failureCount < 2
-          : failureCount < 2,
-    },
-  },
-})
 
 function SessionExpiryNotice() {
   const { t } = useTranslation()

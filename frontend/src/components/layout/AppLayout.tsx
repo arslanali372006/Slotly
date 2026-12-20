@@ -12,6 +12,7 @@ import { useSessionStore } from '../../features/auth/session'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../ui/Button'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { TenantBanner } from './TenantBanner'
 
 const navigation = [
   { to: '/app', label: 'app.dashboard', icon: ChartNoAxesCombined, ownerOnly: false },
@@ -26,6 +27,7 @@ export function AppLayout() {
   const { t } = useTranslation()
   const role = useSessionStore((state) => state.user?.role)
   const logout = useSessionStore((state) => state.logout)
+  const tenantName = useSessionStore((state) => state.tenant?.name)
   const navigate = useNavigate()
   const links = navigation.filter((item) => !item.ownerOnly || role === 'owner')
 
@@ -38,8 +40,8 @@ export function AppLayout() {
     <div className="min-h-screen bg-bg">
       <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="mx-auto flex min-h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:px-6">
-          <Link className="font-heading text-xl font-semibold text-ink" to="/app">
-            {APP_NAME}
+          <Link className="min-w-0 truncate font-heading text-xl font-semibold text-ink" to="/app">
+            {tenantName ?? APP_NAME}
           </Link>
           <div className="flex items-center gap-2">
             <LanguageSwitcher />
@@ -71,25 +73,26 @@ export function AppLayout() {
           </Button>
         </aside>
         <main className="min-w-0 px-4 pb-24 pt-6 sm:px-6 lg:pb-10 lg:pt-8">
+          <TenantBanner />
           <Outlet />
         </main>
       </div>
       <nav
         aria-label={t('app.navigation')}
-        className="fixed [inset-inline:0] [inset-block-end:0] z-40 overflow-x-auto border-t border-line bg-surface px-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed [inset-inline:0] [inset-block-end:0] z-40 border-t border-line bg-surface px-1 pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="mx-auto flex min-h-16 w-max min-w-full items-center justify-around gap-1">
+        <ul className="mx-auto flex min-h-16 items-stretch justify-around">
           {links.map(({ to, label, icon: Icon }) => (
-            <li key={to}>
+            <li key={to} className="min-w-0 flex-1">
               <NavLink
                 end={to === '/app'}
                 className={({ isActive }) =>
-                  `flex min-h-14 min-w-14 flex-col items-center justify-center gap-1 rounded-card px-2 text-[0.7rem] ${isActive ? 'text-accent' : 'text-muted'}`
+                  `flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-card px-0.5 text-[0.65rem] ${isActive ? 'text-accent' : 'text-muted'}`
                 }
                 to={to}
               >
                 <Icon aria-hidden="true" className="size-5" />
-                <span>{t(label)}</span>
+                <span className="w-full truncate text-center">{t(label)}</span>
               </NavLink>
             </li>
           ))}

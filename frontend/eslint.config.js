@@ -6,7 +6,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'src/api/schema/**', 'coverage', 'playwright-report'] },
+  { ignores: ['dist', 'public', 'src/api/schema/**', 'coverage', 'playwright-report'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

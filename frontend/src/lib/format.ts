@@ -22,6 +22,12 @@ export function formatDate(value: string | Date, locale = getIntlLocale()): stri
   }).format(parseDateValue(value))
 }
 
+export function formatShortDate(value: string | Date, locale = getIntlLocale()): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: SALON_TZ }).format(
+    parseDateValue(value),
+  )
+}
+
 export function formatTime(value: string | Date, locale = getIntlLocale()): string {
   return new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
