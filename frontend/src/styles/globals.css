@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+.schedule-preview {
+  background:
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 18px, #fff6 19px 20px),
+    radial-gradient(ellipse at 0 0, #ffdaca, transparent 70%),
+    linear-gradient(135deg, #f8dbe4, #c99bbf);
+}
+
+html[lang='ur'] .font-heading {
+  font-family: 'Noto Naskh Arabic', serif;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
 :root {
   font-family: 'Inter Variable', Inter, 'Noto Naskh Arabic', system-ui, sans-serif;
   color: var(--ink);

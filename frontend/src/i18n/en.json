@@ -509,7 +509,11 @@
   },
   "home": {
     "kicker": "Online booking for salons",
-    "title": "Your salon's calendar, always full and never double-booked.",
+    "title": "Your salon, beautifully booked.",
+    "sample": "Sample schedule · May 14",
+    "cut": "Cut & style",
+    "nails": "Gel manicure",
+    "facial": "Hydrating facial",
     "subtitle": "Give customers one link to book from. Slotly handles the times, the reminders and the numbers.",
     "start": "Start free for a month",
     "haveAccount": "Salon sign in",

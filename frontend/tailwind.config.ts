@@ -28,7 +28,7 @@ export default {
         chip: '999px',
       },
       boxShadow: {
-        soft: '0 8px 24px rgb(43 35 48 / 8%)',
+        soft: '0 2px 4px rgb(55 21 45 / 3%), 0 12px 32px -12px rgb(55 21 45 / 13%)',
       },
       transitionDuration: {
         quick: '180ms',

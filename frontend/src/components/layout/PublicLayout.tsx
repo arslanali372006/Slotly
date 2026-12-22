@@ -21,9 +21,10 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen bg-bg">
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link className="min-w-0 flex-1 truncate font-heading text-xl font-semibold text-ink" to={salonPath}>
-            {heading}
+        <div className="mx-auto flex min-h-[76px] max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6">
+          <Link className="flex min-w-0 flex-1 items-center gap-2 font-heading text-xl font-semibold sm:text-2xl text-ink" to={salonPath}>
+            {!slug && <img src="/icon.svg" alt="" className="hidden size-9 rounded-xl min-[375px]:block" />}
+            <span className="truncate">{heading}</span>
           </Link>
           <div className="flex min-w-0 shrink-0 items-center gap-0 sm:gap-3">
             <LanguageSwitcher />
@@ -48,7 +49,7 @@ export function PublicLayout() {
               </button>
             ) : (
               <Link
-                className="inline-flex min-h-11 items-center rounded-card px-2 text-sm font-semibold text-accent hover:bg-blush sm:px-3"
+                className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-sm font-semibold text-white hover:bg-[#421b39] sm:px-6"
                 to={loginPath}
               >
                 {t('app.signIn')}

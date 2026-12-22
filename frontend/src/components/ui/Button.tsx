@@ -10,7 +10,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-ink hover:bg-accent/90',
+  primary: 'bg-accent text-accent-ink shadow-sm enabled:hover:bg-[#421b39] enabled:hover:shadow-md',
   secondary: 'border border-line bg-surface text-ink hover:bg-blush',
   ghost: 'bg-transparent text-ink hover:bg-blush',
   destructive: 'bg-bad text-white hover:bg-bad/90',
@@ -27,7 +27,7 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-2 text-sm font-semibold transition-colors duration-quick disabled:cursor-not-allowed disabled:opacity-60',
+        'inline-flex min-h-11 items-center justify-center gap-2 rounded-card px-4 py-2 text-sm font-semibold transition-[color,background-color,box-shadow] duration-quick disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         className,
       )}
