@@ -40,6 +40,8 @@ docker compose -f docker-compose.yml -f docker-compose.frontend.yml up --build
 
 `docs/DEPLOY.md`: one server, one domain, automatic HTTPS (`docker-compose.prod.yml`).
 
+`docs/CODESPACES.md`: a free demo in a GitHub Codespace (`scripts/start_codespace.sh`).
+
 ## Run the backend only
 
 ```bash

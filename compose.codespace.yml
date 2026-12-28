@@ -1,0 +1,6 @@
+# Extra settings for running the production stack in a GitHub Codespace (see docs/CODESPACES.md).
+# Codespaces provides the public HTTPS address, so Caddy is not started and the web container is
+# published on port 3000 instead.
+services:
+  web:
+    ports: ["3000:80"]
